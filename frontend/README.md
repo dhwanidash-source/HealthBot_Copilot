@@ -2,7 +2,6 @@
 
 React replacement for the Streamlit `app.py`. 
 
-
 ## Features
 
 - Phone-number login (`GET /users/phone/{phone}`), with a simple onboarding form for new numbers (`POST /users/onboard`)
