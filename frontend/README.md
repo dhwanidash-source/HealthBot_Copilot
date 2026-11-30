@@ -2,6 +2,20 @@
 
 React replacement for the Streamlit `app.py`. 
 
+## Run
+
+```bash
+# 1. Backend (from your backend folder)
+python main.py            # http://127.0.0.1:8000
+
+# 2. Frontend
+cd frontend
+npm install
+npm run dev               # http://localhost:5173
+```
+
+If the backend URL differs, create `frontend/.env` and set `VITE_BACKEND_URL` to that URL.
+
 ## Features
 
 - Phone-number login (`GET /users/phone/{phone}`), with a simple onboarding form for new numbers (`POST /users/onboard`)
