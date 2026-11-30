@@ -14,6 +14,7 @@ from core.workflow import app as agent_graph
 from db.models import User, MedicalHistory, UserMedication, UserAllergy
 from db.session import SessionLocal, init_db
 from langchain_core.messages import HumanMessage
+from langchain_core.runnables import RunnableConfig
 from memory.summarizer import compress_chat_history
 from memory.episodic_memory import episodic_db
 
@@ -192,10 +193,13 @@ def get_user_profile(user_id: str):
         if not user:
             raise HTTPException(status_code=404, detail="User not found")
         
-        conds = [c.condition for c in db.query(MedicalHistory).filter(MedicalHistory.user_id == user_id).all()]
+        history = db.query(MedicalHistory).filter(MedicalHistory.user_id == user_id).all()
+        conds = [c.condition for c in history]
+        # Severity is stored per condition but always written with one shared value
+        severity = next((c.severity for c in history if c.severity), "None")
         meds = [m.medication_name for m in db.query(UserMedication).filter(UserMedication.user_id == user_id).all()]
         algs = [a.allergy_name for a in db.query(UserAllergy).filter(UserAllergy.user_id == user_id).all()]
-        
+
         return {
             "name": user.name,
             "age": user.age,
@@ -207,6 +211,7 @@ def get_user_profile(user_id: str):
             "conditions": conds,
             "medications": meds,
             "allergies": algs,
+            "severity": severity,
             "phone_number": user.phone_number
         }
     finally:
