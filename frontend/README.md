@@ -1,19 +1,7 @@
 # Healthbot Frontend (React + Vite)
 
-React replacement for the Streamlit `app.py`. Talks to the existing FastAPI backend — no backend changes required (CORS is already enabled in `main.py`).
+React replacement for the Streamlit `app.py`. 
 
-## Run
-
-```bash
-# 1. Backend (from your backend folder)
-python main.py            # http://127.0.0.1:8000
-
-# 2. Frontend
-cd healthbot-frontend
-npm install
-cp .env.example .env      # optional – only needed if the backend URL differs
-npm run dev               # http://localhost:5173
-```
 
 ## Features
 
